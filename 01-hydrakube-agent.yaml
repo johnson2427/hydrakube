@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: hydrakube-agent
+  namespace: $NAMESPACE
+spec:
+  selector:
+    matchLabels:
+      app: hydrakube-agent
+  template:
+    metadata:
+      labels:
+        app: hydrakube-agent
+    spec:
+      containers:
+        - name: agent
+          image: localhost:5000/hydrakube-agent:latest
+          env:
+            - name: NODE_URL
+              value: $NODE_URL
+            - name: JSONRPSEE_ALLOW_INSECURE
+              value: "true"
+          volumeMounts:
+            - name: mnemonic
+              mountPath: /etc/hydrakube
+              readOnly: true
+            - name: cacert
+              mountPath: /etc/ssl/certs/hydrakube
+              readOnly: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+      volumes:
+        - name: mnemonic
+          secret:
+            secretName: hydrakube-mnemonic
+        - name: cacert
+          configMap:
+            name: hydrakube-ca-cert

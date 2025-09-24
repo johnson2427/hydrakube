@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/cli",
+    "crates/agent",
+    "crates/scheduler",
+    "crates/common",
+    "crates/bipgen",
+    "crates/hydrachain",
+    "crates/hydrachain-agent",
+    # "runtime",
+    # "runtime/pallets/kubeconfig-access",
+]
+
+[workspace.dependencies]
+frame-support = { version = "40.1.0", default-features = false }
+frame-system = { version = "40.1.0", default-features = false }
+scale-info = { version = "2.11.6", features = ["derive"] }
+sp-runtime = { version = "41.1.0", default-features = false }
+sp-core = { version = "36.1.0", default-features = false }
+sp-io = { version = "40.0.1", default-features = false }
+codec = { package = "parity-scale-codec", version = "3.7.5", features = [
+    "derive",
+] }
+
+[workspace.package]
+edition = "2024"
+authors = ["HydraKube Developers"]
+homepage = ""
+repository = ""

@@ -1,0 +1,8 @@
+[package]
+name = "bipgen"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+bip39 = { version = "2.1.0", features = ["rand"] }
+rand = "0.8.5"

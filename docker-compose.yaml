@@ -1,0 +1,23 @@
+services:
+  substrate-node:
+    image: ghcr.io/paritytech/polkadot-sdk-solochain-template:v0.0.2
+    command:
+      - "--dev"
+      - "--rpc-external"
+      - "--rpc-port=9944"
+      - "--rpc-cors=all"
+      - "--rpc-methods=unsafe"
+    ports:
+      - "9944:9944"
+
+  nginx-proxy:
+    image: nginx:stable-alpine
+    ports:
+      - "8443:8443"   # TLS RPC
+      - "8444:8444"   # TLS WS
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - substrate-node
+

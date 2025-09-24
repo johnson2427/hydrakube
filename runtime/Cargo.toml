@@ -1,0 +1,14 @@
+[package]
+name = "hydrakube-runtime"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+# Your runtime dependencies here
+frame-support = { version = "40.1.0", default-features = false }
+frame-system = { version = "40.1.0", default-features = false }
+pallet-kubeconfig-access = { path = "./pallets/kubeconfig-access" }
+
+[features]
+default = ["std"]
+std = ["frame-support/std", "frame-system/std", "pallet-kubeconfig-access/std"]

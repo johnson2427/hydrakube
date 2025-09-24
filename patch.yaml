@@ -1,0 +1,10 @@
+machine:
+  registries:
+    mirrors:
+      "localhost:5000":
+        endpoints:
+          - "http://172.17.0.1:5000"
+    config:
+      registry.insecure:
+        tls:
+          insecureSkipVerify: true

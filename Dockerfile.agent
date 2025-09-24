@@ -1,0 +1,40 @@
+# syntax=docker/dockerfile:1
+
+# 1) Builder stage: copy the entire workspace, build only the agent crate
+FROM rust:1.87 AS builder
+
+# Install any needed system packages (e.g. for dmidecode or TLS backends)
+RUN apt-get update && \
+    apt-get install -y libssl-dev dmidecode && \
+    rm -rf /var/lib/apt/lists/*
+
+# Create a workspace directory and copy everything in
+WORKDIR /workspace
+COPY . .
+
+# Build only the hydrachain-agent package in release mode
+RUN cargo build --release -p hydrachain-agent
+
+# 2) Runtime stage: minimal Debian‐slim image
+FROM debian:bookworm-slim
+
+# Install CA certificates (reqwest needs this)
+RUN apt-get update && \
+    apt-get install -y ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+
+# Create folder for mounting the key
+RUN mkdir -p /keys
+
+# Copy the compiled `hydrachain-agent` binary from the builder stage
+COPY --from=builder /workspace/target/release/hydrachain-agent /usr/local/bin/agent
+
+# Expose a port if you later serve metrics (optional)
+# EXPOSE 8080
+
+# Mount /keys so Kubernetes can provide the Secret
+VOLUME ["/keys"]
+
+ENTRYPOINT ["/usr/local/bin/agent"]
+CMD []
+
